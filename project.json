@@ -1,0 +1,26 @@
+{
+  "overview": "StrangerWave is a premium random video chat platform that instantly connects you with strangers worldwide. Features HD video calls, real-time text chat, interest-based matching, and a sleek dark glassmorphism UI inspired by Discord and Apple design.",
+  "features": [
+    "Random video matching with one-click start and skip",
+    "HD webcam streaming with mute, camera toggle, and fullscreen",
+    "Real-time text chat with emoji support and typing indicators",
+    "Interest-based matching — connect with people who share your interests",
+    "Premium dark UI with glassmorphism, neon gradients, and smooth animations",
+    "Animated landing page with hero section, stats, testimonials, and FAQ",
+    "Admin dashboard with user analytics, ban system, and reports management",
+    "Report system for content moderation",
+    "Mobile-responsive design with PWA support",
+    "Login with Internet Identity or as a guest"
+  ],
+  "category": "social",
+  "tags": [
+    "video-chat",
+    "random-chat",
+    "webrtc",
+    "social",
+    "matchmaking",
+    "dark-ui",
+    "glassmorphism"
+  ],
+  "last_updated": "2026-05-15T15:52:09.554Z"
+}

@@ -1,0 +1,84 @@
+type UserProfile = 
+ record {
+   country: text;
+   createdAt: Timestamp;
+   displayName: text;
+   id: UserId;
+   interests: vec text;
+   isAdmin: bool;
+   isBanned: bool;
+   isPremium: bool;
+ };
+type UserId = principal;
+type Timestamp = int;
+type SignalingMessage = 
+ record {
+   fromUser: UserId;
+   id: text;
+   msgType: text;
+   payload: text;
+   sessionId: SessionId;
+   timestamp: Timestamp;
+   toUser: UserId;
+ };
+type SessionId = text;
+type ReportId = text;
+type Report = 
+ record {
+   evidence: text;
+   id: ReportId;
+   reason: text;
+   reportedId: UserId;
+   reporterId: UserId;
+   status: text;
+   timestamp: Timestamp;
+ };
+type PlatformStats = 
+ record {
+   activeUsers: nat;
+   bansToday: nat;
+   chatsToday: nat;
+   pendingReports: nat;
+   totalUsers: nat;
+ };
+type ChatSession = 
+ record {
+   id: SessionId;
+   startedAt: Timestamp;
+   status: text;
+   user1: UserId;
+   user2: UserId;
+ };
+type ChatMessage = 
+ record {
+   content: text;
+   id: text;
+   sender: UserId;
+   timestamp: Timestamp;
+ };
+service : {
+  banUser: (userId: UserId, reason: text) -> ();
+  endSession: (sessionId: text) -> ();
+  getActiveSessions: () -> (vec ChatSession);
+  getMessages: (sessionId: text, afterTimestamp: int) ->
+   (vec ChatMessage) query;
+  getMyMatch: () -> (opt ChatSession) query;
+  getMyProfile: () -> (opt UserProfile) query;
+  getReports: (limit: nat, offset: nat) -> (vec Report);
+  getSignals: (sessionId: text, afterTimestamp: int) ->
+   (vec SignalingMessage) query;
+  getStats: () -> (PlatformStats) query;
+  getUsers: (limit: nat, offset: nat) -> (vec UserProfile);
+  joinQueue: (interests: vec text) -> (text);
+  leaveQueue: () -> ();
+  registerUser: (displayName: text, interests: vec text, country: text) ->
+   (UserProfile);
+  resolveReport: (reportId: text, action: text) -> ();
+  sendMessage: (sessionId: text, content: text) -> ();
+  sendSignal: (sessionId: text, toUser: UserId, msgType: text, payload:
+   text) -> ();
+  setAdmin: (userId: UserId, isAdmin: bool) -> ();
+  submitReport: (reportedId: UserId, reason: text, evidence: text) -> (text);
+  unbanUser: (userId: UserId) -> ();
+  updateProfile: (displayName: text, interests: vec text) -> (UserProfile);
+}
